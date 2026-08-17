@@ -308,6 +308,16 @@
     .feedback p{font-size:clamp(16px,2.5vw,22px) !important}
   }
 
+
+  button, .btn, [onclick]{
+    pointer-events:auto !important;
+    touch-action:manipulation !important;
+    -webkit-tap-highlight-color:rgba(0,0,0,0.08);
+    cursor:pointer !important;
+  }
+  .scene:not(.active){pointer-events:none !important}
+  .scene.active{pointer-events:auto !important}
+
 </style>
 </head>
 <body>
@@ -483,10 +493,15 @@ window.addEventListener("resize",updateOrientationHint);
 window.addEventListener("orientationchange",()=>setTimeout(updateOrientationHint,250));
 document.addEventListener("DOMContentLoaded",updateOrientationHint);
 
-/* Prevent accidental double-tap zoom on game buttons while preserving normal scrolling */
-document.addEventListener("touchend",function(e){
-  if(e.target.closest(".btn")) e.preventDefault();
-},{passive:false});
+
+document.addEventListener("touchstart", function(e){
+  const el = e.target.closest("button,[onclick]");
+  if(!el) return;
+  if(el.dataset.touchHandled==="1") return;
+  el.dataset.touchHandled="1";
+  setTimeout(()=>{ el.dataset.touchHandled="0"; }, 500);
+  try { el.click(); } catch(err) {}
+}, {passive:true});
 
 </script>
 </body>
