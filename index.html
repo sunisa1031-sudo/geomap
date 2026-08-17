@@ -102,9 +102,223 @@
   .hero{grid-template-columns:1fr !important;justify-items:center}
   .hero > .panel{width:min(78%,850px)}
 
+
+  /* Keep the closing phrase with ๆ on the same line */
+  #story .story{
+    width:min(92%,1050px) !important;
+    font-size:clamp(18px,2vw,28px) !important;
+  }
+  #story .story .keep-line{
+    white-space:nowrap;
+  }
+
+
+  /* ===== Mobile / Touch responsive upgrade ===== */
+  html, body {
+    width:100%;
+    min-height:100%;
+    overflow:auto !important;
+    -webkit-text-size-adjust:100%;
+    touch-action:manipulation;
+  }
+  body{
+    align-items:flex-start !important;
+    justify-content:center !important;
+    padding:0;
+    background:#dff5ff;
+  }
+  #game{
+    width:100vw !important;
+    height:auto !important;
+    min-height:100vh !important;
+    aspect-ratio:auto !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    overflow:hidden;
+  }
+  .scene{
+    position:relative !important;
+    inset:auto !important;
+    width:100%;
+    min-height:100vh;
+    padding:clamp(14px,3vw,28px) !important;
+  }
+  .scene.active{display:block !important}
+  .top-actions{
+    position:fixed !important;
+    right:8px !important;
+    top:8px !important;
+    z-index:200 !important;
+    transform:scale(.88);
+    transform-origin:top right;
+  }
+  .progress{
+    position:fixed !important;
+    left:8px !important;
+    top:8px !important;
+    z-index:200 !important;
+    font-size:14px !important;
+    padding:7px 10px !important;
+  }
+  .btn{
+    min-height:52px;
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;
+  }
+  .btn:active{transform:scale(.98) !important}
+  .answers{
+    grid-template-columns:repeat(2,1fr) !important;
+    gap:12px !important;
+    width:100% !important;
+    margin-top:18px !important;
+  }
+  .answers .btn{
+    min-height:68px !important;
+    font-size:clamp(18px,5vw,24px) !important;
+  }
+  .map-wrap{
+    grid-template-columns:1fr !important;
+    gap:14px !important;
+    height:auto !important;
+  }
+  .compass{
+    width:min(92%,420px);
+    margin:0 auto;
+    font-size:clamp(17px,4.4vw,24px) !important;
+    line-height:1.35 !important;
+  }
+  .city{
+    width:100%;
+    gap:7px !important;
+    padding:8px !important;
+  }
+  .place{
+    min-height:88px !important;
+    font-size:clamp(12px,3.2vw,17px) !important;
+    padding:6px;
+  }
+  .place .icon{
+    font-size:clamp(28px,8vw,46px) !important;
+  }
+  .question-box{
+    width:100% !important;
+    margin-top:70px !important;
+    padding:16px !important;
+    font-size:clamp(21px,5vw,30px) !important;
+  }
+  .banner{
+    margin-top:54px !important;
+    max-width:95% !important;
+    font-size:clamp(24px,6vw,34px) !important;
+    padding:8px 18px !important;
+  }
+  .feedback{
+    height:auto !important;
+    min-height:78vh;
+    padding-top:60px;
+  }
+  .feedback .panel{
+    width:100% !important;
+    max-width:680px;
+    padding:24px !important;
+  }
+  .feedback h1{
+    font-size:clamp(34px,9vw,54px) !important;
+  }
+  .feedback p{
+    font-size:clamp(18px,4.7vw,27px) !important;
+  }
+  .story{
+    width:100% !important;
+    font-size:clamp(18px,4.5vw,25px) !important;
+    padding:22px !important;
+    line-height:1.5 !important;
+  }
+  .hero{
+    grid-template-columns:1fr !important;
+    height:auto !important;
+    gap:14px !important;
+    padding-top:40px;
+  }
+  .route-box{
+    gap:12px !important;
+    font-size:clamp(38px,12vw,64px) !important;
+    flex-wrap:wrap;
+  }
+  .route-arrow{
+    font-size:clamp(38px,12vw,64px) !important;
+  }
+  .keep-line{
+    white-space:normal !important;
+  }
+
+  /* Landscape phone/tablet: fit the game in one screen when possible */
+  @media (orientation:landscape) and (max-height:700px){
+    body{overflow:hidden !important}
+    #game{
+      width:100vw !important;
+      height:100vh !important;
+      min-height:100vh !important;
+    }
+    .scene{
+      min-height:100vh !important;
+      height:100vh !important;
+      overflow:auto;
+      padding:10px 16px !important;
+    }
+    .banner{
+      margin-top:36px !important;
+      font-size:clamp(20px,3.2vw,30px) !important;
+    }
+    .question-box{
+      margin-top:44px !important;
+      font-size:clamp(18px,3vw,25px) !important;
+      padding:12px !important;
+    }
+    .answers{
+      grid-template-columns:repeat(4,1fr) !important;
+      gap:10px !important;
+      margin-top:12px !important;
+    }
+    .answers .btn{
+      min-height:52px !important;
+      font-size:clamp(15px,2.6vw,21px) !important;
+    }
+    .map-wrap{
+      grid-template-columns:170px 1fr !important;
+      gap:12px !important;
+    }
+    .compass{
+      width:100% !important;
+      font-size:clamp(14px,2vw,19px) !important;
+      padding:10px !important;
+    }
+    .city{gap:5px !important;padding:6px !important}
+    .place{
+      min-height:70px !important;
+      font-size:clamp(11px,1.8vw,15px) !important;
+    }
+    .place .icon{font-size:clamp(24px,4vw,36px) !important}
+    .feedback{
+      min-height:92vh !important;
+      padding-top:40px !important;
+    }
+    .feedback .panel{padding:18px !important}
+    .feedback h1{font-size:clamp(28px,5vw,42px) !important}
+    .feedback p{font-size:clamp(16px,2.5vw,22px) !important}
+  }
+
 </style>
 </head>
 <body>
+
+<div id="orientationHint" style="
+  display:none;position:fixed;left:50%;bottom:10px;transform:translateX(-50%);
+  z-index:999;background:rgba(38,50,56,.9);color:white;padding:9px 14px;
+  border-radius:14px;font:700 14px Tahoma,sans-serif;text-align:center;">
+  📱 หมุนโทรศัพท์เป็นแนวนอน จะเล่นได้สะดวกขึ้น
+</div>
+
 <div id="game">
   <div class="top-actions">
     <button class="btn mini blue" onclick="toggleFull()">⛶ เต็มจอ</button>
@@ -132,7 +346,7 @@
     <div class="hero">
       <div class="panel story">
         นี่คือ <b>น้องภูมิ</b> นักสำรวจตัวน้อยของเรา 🌟<br/>น้องภูมิหลงทางใน <b>Geo City!</b> 😲<br/><br/>
-        เรามาช่วยน้องภูมิหาทิศทาง และเดินทางไปยังสถานที่ต่างๆ ให้สำเร็จกันเถอะ!
+        เรามาช่วยน้องภูมิหาทิศทาง และเดินทางไปยังสถานที่ต่าง <span class="keep-line">ๆ ให้สำเร็จกันเถอะ!</span>
         <div class="center" style="margin-top:26px"><button class="btn orange" onclick="go('map')">รับภารกิจ ➜</button></div>
       </div>
     </div>
@@ -257,6 +471,23 @@ function toggleFull(){
   const el=document.getElementById("game");
   if(!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.();
 }
+
+function updateOrientationHint(){
+  const hint=document.getElementById("orientationHint");
+  if(!hint) return;
+  const isPhone=Math.min(window.innerWidth,window.innerHeight)<600;
+  const portrait=window.innerHeight>window.innerWidth;
+  hint.style.display=(isPhone&&portrait)?"block":"none";
+}
+window.addEventListener("resize",updateOrientationHint);
+window.addEventListener("orientationchange",()=>setTimeout(updateOrientationHint,250));
+document.addEventListener("DOMContentLoaded",updateOrientationHint);
+
+/* Prevent accidental double-tap zoom on game buttons while preserving normal scrolling */
+document.addEventListener("touchend",function(e){
+  if(e.target.closest(".btn")) e.preventDefault();
+},{passive:false});
+
 </script>
 </body>
 </html>
